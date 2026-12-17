@@ -344,6 +344,10 @@ ul, ol { margin: 0; padding: 0; }
   letter-spacing: -0.01em;
 }
 
+.section > .section-title {
+  margin-bottom: 18px;
+}
+
 .section-more {
   font-size: 0.9rem;
   font-weight: 500;
