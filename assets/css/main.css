@@ -437,10 +437,12 @@ ul, ol { margin: 0; padding: 0; }
 .contact-label {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 88px;
   gap: 7px;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text);
+  white-space: nowrap;
 }
 .contact-label .contact-icon {
   width: 16px;
