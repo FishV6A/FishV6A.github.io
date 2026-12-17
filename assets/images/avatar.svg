@@ -5,6 +5,6 @@
       <stop offset="1" stop-color="#8250df"/>
     </linearGradient>
   </defs>
-  <rect width="240" height="240" rx="120" fill="url(#g)"/>
+  <rect width="240" height="240" rx="60" fill="url(#g)"/>
   <text x="120" y="146" text-anchor="middle" font-family="-apple-system, Segoe UI, Arial, sans-serif" font-size="84" font-weight="800" fill="#ffffff" letter-spacing="-2">V6A</text>
 </svg>
