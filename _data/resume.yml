@@ -21,54 +21,21 @@ education:
     location: "Changsha"
     location_zh: "长沙"
 
-experience:
-  - org: "Example Company / Lab"
-    org_zh: "示例公司 / 实验室"
-    role: "Intern / Research Assistant"
-    role_zh: "实习 / 科研助理"
-    period: "2025.06 – 2025.09"
-    location: "City"
-    location_zh: "城市"
-    details:
-      - "What you were responsible for and the tech you used."
-      - "What measurable results you achieved."
-    details_zh:
-      - "负责了什么事情，用了什么技术"
-      - "取得了什么可量化的结果"
-
-  - org: "Campus Project / Club"
-    org_zh: "校园项目 / 社团"
-    role: "Member / Lead"
-    role_zh: "成员 / 负责人"
-    period: "2024.09 – 2025.06"
-    location: "University"
-    location_zh: "学校"
-    details:
-      - "What you organized or took part in, and what you learned."
-    details_zh:
-      - "组织或参与了什么，收获是什么"
-
 awards:
-  - title: "Example Award (replace me)"
-    title_zh: "示例奖项（请替换）"
-    meta: "2025"
-    description: "Add a short description of the award here."
-    description_zh: "在这里补充奖项的简短说明。"
+  - title: "Outstanding Student of Central South University (University Level)"
+    title_zh: "中南大学校级优秀学生"
 
-  - title: "Example Honor (replace me)"
-    title_zh: "示例荣誉（请替换）"
-    meta: "2024"
-    description: "Add a short description of the honor here."
-    description_zh: "在这里补充荣誉的简短说明。"
+  - title: "Outstanding Student of Central South University (School Level)"
+    title_zh: "中南大学院级优秀学生"
 
 # 技能分组：group 为分组名，group_zh 中文分组名，items 为标签列表
 skills:
   - group: "Languages"
     group_zh: "语言"
-    items: [Python, C/C++, JavaScript, SQL, HTML/CSS]
+    items: [C/C++, Python, Java, SQL, Matlab]
   - group: "Tools & Frameworks"
     group_zh: "工具与框架"
     items: [Git, Linux, Docker, PyTorch, Node.js]
   - group: "Other"
     group_zh: "其他"
-    items: [Markdown, Jekyll, LaTeX]
+    items: [Markdown, LaTeX]

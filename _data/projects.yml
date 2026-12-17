@@ -16,9 +16,9 @@
   featured: true
 
 - name: "BachelorGraduateDesign"
-  summary: "Undergraduate graduation project. Add a sentence or two about the problem it solves and the tech used."
-  summary_zh: "本科毕业设计项目。可在这里补充一两句话说明它解决了什么问题、用了什么技术。"
-  tags: [Python]
+  summary: "Undergraduate graduation project: predicting dynamic response using deep learning."
+  summary_zh: "本科毕业设计项目：使用深度学习方法预测动力响应。"
+  tags: [Python, Deep Learning]
   repo: "https://github.com/FishV6A/BachelorGraduateDesign"
   demo: ""
   year: "2026"
