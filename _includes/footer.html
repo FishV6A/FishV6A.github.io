@@ -5,14 +5,29 @@
     </div>
     <div class="footer-links">
       {%- for item in site.data.profile.socials %}
-      {%- if item.copy -%}
-      {%- assign copy_value = item.copy -%}
-      {%- elsif item.url contains 'mailto:' -%}
-      {%- assign copy_value = item.url | remove_first: 'mailto:' -%}
-      {%- else -%}
-      {%- assign copy_value = nil -%}
-      {%- endif %}
-      {%- if copy_value %}
+      {%- if item.items %}
+        {%- for sub in item.items %}
+          {%- assign copy_value = nil -%}
+          {%- if sub.copy -%}
+          {%- assign copy_value = sub.copy -%}
+          {%- elsif sub.url contains 'mailto:' -%}
+          {%- assign copy_value = sub.url | remove_first: 'mailto:' -%}
+          {%- endif %}
+          {%- if copy_value %}
+          <button type="button" class="footer-copy-btn" data-copy="{{ copy_value | escape }}" data-label="{{ sub.label | escape }}" data-label-zh="{{ sub.label_zh | default: sub.label | escape }}" data-zh="{{ sub.label_zh | default: sub.label | escape }}">{{ sub.label }}</button>
+          {%- else %}
+          {%- if sub.url contains '://' -%}
+          {%- assign href = sub.url -%}
+          {%- else -%}
+          {%- assign href = sub.url | relative_url -%}
+          {%- endif %}
+          <a href="{{ href }}"{% if sub.url contains '://' %} target="_blank" rel="noopener"{% endif %} data-zh="{{ sub.label_zh | default: sub.label | escape }}">{{ sub.label }}</a>
+          {%- endif %}
+        {%- endfor %}
+      {%- elsif item.copy %}
+      <button type="button" class="footer-copy-btn" data-copy="{{ item.copy | escape }}" data-label="{{ item.label | escape }}" data-label-zh="{{ item.label_zh | default: item.label | escape }}" data-zh="{{ item.label_zh | default: item.label | escape }}">{{ item.label }}</button>
+      {%- elsif item.url contains 'mailto:' %}
+      {%- assign copy_value = item.url | remove_first: 'mailto:' %}
       <button type="button" class="footer-copy-btn" data-copy="{{ copy_value | escape }}" data-label="{{ item.label | escape }}" data-label-zh="{{ item.label_zh | default: item.label | escape }}" data-zh="{{ item.label_zh | default: item.label | escape }}">{{ item.label }}</button>
       {%- else %}
       {%- if item.url contains '://' -%}

@@ -28,18 +28,37 @@ description_zh: "FishV6A 的个人主页：项目与简历。"
   <h2 class="section-title" data-i18n="contact_title">Contact</h2>
   <ul class="contact-list">
     {%- for item in p.socials %}
-    {%- if item.copy -%}
-      {%- assign contact_value = item.copy -%}
-    {%- elsif item.url contains 'mailto:' -%}
-      {%- assign contact_value = item.url | remove_first: 'mailto:' -%}
-    {%- else -%}
-      {%- assign contact_value = item.url -%}
-    {%- endif %}
     <li class="contact-item">
       <button type="button" class="contact-toggle" aria-expanded="false" aria-controls="contact-panel-{{ forloop.index }}" data-zh="{{ item.label_zh | default: item.label | escape }}">{{ item.label }}</button>
       <div class="contact-panel" id="contact-panel-{{ forloop.index }}" hidden>
-        <span class="contact-value">{{ contact_value | escape }}</span>
-        <button type="button" class="contact-copy" data-copy-value="{{ contact_value | escape }}" data-label="{{ item.label | escape }}" data-label-zh="{{ item.label_zh | default: item.label | escape }}" data-i18n="copy_button" data-i18n-aria="contact_copy_aria">Copy</button>
+        {%- if item.items %}
+        {%- for sub in item.items %}
+        {%- if sub.copy -%}
+          {%- assign sub_value = sub.copy -%}
+        {%- elsif sub.url contains 'mailto:' -%}
+          {%- assign sub_value = sub.url | remove_first: 'mailto:' -%}
+        {%- else -%}
+          {%- assign sub_value = sub.url -%}
+        {%- endif %}
+        <div class="contact-row">
+          <span class="contact-label">{{ sub.label }}</span>
+          <span class="contact-value">{{ sub_value | escape }}</span>
+          <button type="button" class="contact-copy" data-copy-value="{{ sub_value | escape }}" data-label="{{ sub.label | escape }}" data-label-zh="{{ sub.label_zh | default: sub.label | escape }}" data-i18n="copy_button" data-i18n-aria="contact_copy_aria">Copy</button>
+        </div>
+        {%- endfor %}
+        {%- else %}
+        {%- if item.copy -%}
+          {%- assign contact_value = item.copy -%}
+        {%- elsif item.url contains 'mailto:' -%}
+          {%- assign contact_value = item.url | remove_first: 'mailto:' -%}
+        {%- else -%}
+          {%- assign contact_value = item.url -%}
+        {%- endif %}
+        <div class="contact-row">
+          <span class="contact-value">{{ contact_value | escape }}</span>
+          <button type="button" class="contact-copy" data-copy-value="{{ contact_value | escape }}" data-label="{{ item.label | escape }}" data-label-zh="{{ item.label_zh | default: item.label | escape }}" data-i18n="copy_button" data-i18n-aria="contact_copy_aria">Copy</button>
+        </div>
+        {%- endif %}
       </div>
     </li>
     {%- endfor %}
