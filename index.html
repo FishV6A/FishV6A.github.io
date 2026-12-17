@@ -16,12 +16,23 @@ description: "FishV6A 的个人主页：博客、项目与简历。"
     <p class="hero-bio">{{ p.bio_short }}</p>
     <div class="hero-actions">
       {%- for item in p.socials %}
-      {%- if item.url contains '://' or item.url contains 'mailto:' -%}
+      {%- if item.copy -%}
+      {%- assign copy_value = item.copy -%}
+      {%- elsif item.url contains 'mailto:' -%}
+      {%- assign copy_value = item.url | remove_first: 'mailto:' -%}
+      {%- else -%}
+      {%- assign copy_value = nil -%}
+      {%- endif %}
+      {%- if copy_value %}
+      <button type="button" class="btn social-copy" data-copy="{{ copy_value | escape }}" data-label="{{ item.label | escape }}" title="点击复制：{{ copy_value | escape }}">{{ item.label }}</button>
+      {%- else %}
+      {%- if item.url contains '://' -%}
       {%- assign href = item.url -%}
       {%- else -%}
       {%- assign href = item.url | relative_url -%}
       {%- endif %}
       <a class="btn{% if item.primary %} btn--primary{% endif %}" href="{{ href }}"{% if item.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}</a>
+      {%- endif %}
       {%- endfor %}
       <a class="btn" href="{{ '/resume/' | relative_url }}">查看简历</a>
     </div>

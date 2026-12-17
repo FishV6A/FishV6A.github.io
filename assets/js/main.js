@@ -108,4 +108,49 @@
     });
     pre.appendChild(btn);
   });
+
+  /* ---------- 全局提示条 ---------- */
+  var toastTimer = null;
+  function showToast(message) {
+    var toast = document.getElementById("site-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "site-toast";
+      toast.className = "site-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 2200);
+  }
+
+  /* ---------- 复制联系方式（微信、邮箱等） ---------- */
+  var copyButtons = document.querySelectorAll("[data-copy]");
+  Array.prototype.forEach.call(copyButtons, function (el) {
+    var original = el.textContent;
+    el.addEventListener("click", function () {
+      var value = el.getAttribute("data-copy");
+      var label = el.getAttribute("data-label") || "";
+      copyText(value).then(
+        function () {
+          el.textContent = "已复制";
+          el.classList.add("is-copied");
+          showToast((label ? label + " 已复制：" : "已复制：") + value);
+          setTimeout(function () {
+            el.textContent = original;
+            el.classList.remove("is-copied");
+          }, 1600);
+        },
+        function () {
+          el.textContent = "复制失败";
+          setTimeout(function () { el.textContent = original; }, 1600);
+        }
+      );
+    });
+  });
 })();

@@ -8,12 +8,23 @@
     </div>
     <div class="footer-links">
       {%- for item in site.data.profile.socials %}
-      {%- if item.url contains '://' or item.url contains 'mailto:' -%}
+      {%- if item.copy -%}
+      {%- assign copy_value = item.copy -%}
+      {%- elsif item.url contains 'mailto:' -%}
+      {%- assign copy_value = item.url | remove_first: 'mailto:' -%}
+      {%- else -%}
+      {%- assign copy_value = nil -%}
+      {%- endif %}
+      {%- if copy_value %}
+      <button type="button" class="footer-copy-btn" data-copy="{{ copy_value | escape }}" data-label="{{ item.label | escape }}" title="点击复制：{{ copy_value | escape }}">{{ item.label }}</button>
+      {%- else %}
+      {%- if item.url contains '://' -%}
       {%- assign href = item.url -%}
       {%- else -%}
       {%- assign href = item.url | relative_url -%}
       {%- endif %}
       <a href="{{ href }}"{% if item.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}</a>
+      {%- endif %}
       {%- endfor %}
     </div>
   </div>
