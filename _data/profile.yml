@@ -9,6 +9,10 @@ handle: "FishV6A"
 # 头像：换成自己的图片（例如 /assets/images/avatar.jpg）后修改这里
 avatar: "/assets/images/avatar.svg"
 
+# 个人简介：显示在首页「个人简介」区块；bio 为英文（默认），bio_zh 为中文
+bio: "Hi, I'm V6A (FishV6A), a developer and lifelong learner who enjoys turning ideas into working projects and documenting the process. This site collects my projects and resume."
+bio_zh: "你好，我是 V6A（FishV6A），一名开发者与持续学习者，喜欢把想法做成作品，也乐于记录成长过程。这里展示我的项目与简历。"
+
 # 社交/联系方式：label 显示文字，label_zh 中文显示文字（可选），url 跳转地址，
 # primary 为 true 时使用主按钮样式
 # 没有网址的条目（如微信）用 copy: "要复制的文本"，点击按钮会复制到剪贴板

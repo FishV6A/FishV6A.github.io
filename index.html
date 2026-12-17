@@ -5,7 +5,6 @@ description: "FishV6A's personal homepage: projects and resume."
 description_zh: "FishV6A 的个人主页：项目与简历。"
 ---
 {%- assign p = site.data.profile -%}
-{%- assign featured_projects = site.data.projects | where: "featured", true -%}
 
 <section class="hero">
   <div class="hero-text">
@@ -38,16 +37,9 @@ description_zh: "FishV6A 的个人主页：项目与简历。"
   </div>
 </section>
 
-{%- if featured_projects.size > 0 %}
+{%- if p.bio %}
 <section class="section">
-  <div class="section-head">
-    <h2 class="section-title" data-i18n="featured_projects">Featured Projects</h2>
-    <a class="section-more" href="{{ '/projects/' | relative_url }}" data-i18n="all_projects">All projects →</a>
-  </div>
-  <div class="project-grid">
-    {%- for project in featured_projects limit: 4 %}
-      {% include project-card.html project=project %}
-    {%- endfor %}
-  </div>
+  <h2 class="section-title" data-i18n="bio_title">About Me</h2>
+  <p class="bio-text" data-zh="{{ p.bio_zh | default: p.bio | escape }}">{{ p.bio }}</p>
 </section>
 {%- endif %}
