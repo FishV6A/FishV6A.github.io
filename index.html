@@ -10,27 +10,6 @@ description_zh: "FishV6A 的个人主页：项目与简历。"
   <div class="hero-text">
     <h1 class="hero-title">{{ p.name | default: site.title }}</h1>
     <p class="hero-handle">@{{ p.handle | default: site.title }}</p>
-    <div class="hero-actions">
-      {%- for item in p.socials %}
-      {%- if item.copy -%}
-      {%- assign copy_value = item.copy -%}
-      {%- elsif item.url contains 'mailto:' -%}
-      {%- assign copy_value = item.url | remove_first: 'mailto:' -%}
-      {%- else -%}
-      {%- assign copy_value = nil -%}
-      {%- endif %}
-      {%- if copy_value %}
-      <button type="button" class="btn social-copy" data-copy="{{ copy_value | escape }}" data-label="{{ item.label | escape }}" data-label-zh="{{ item.label_zh | default: item.label | escape }}" data-zh="{{ item.label_zh | default: item.label | escape }}">{{ item.label }}</button>
-      {%- else %}
-      {%- if item.url contains '://' -%}
-      {%- assign href = item.url -%}
-      {%- else -%}
-      {%- assign href = item.url | relative_url -%}
-      {%- endif %}
-      <a class="btn{% if item.primary %} btn--primary{% endif %}" href="{{ href }}"{% if item.url contains '://' %} target="_blank" rel="noopener"{% endif %} data-zh="{{ item.label_zh | default: item.label | escape }}">{{ item.label }}</a>
-      {%- endif %}
-      {%- endfor %}
-    </div>
   </div>
   <div class="hero-avatar">
     <img src="{{ p.avatar | default: '/assets/images/avatar.svg' | relative_url }}" alt="{{ p.name }} avatar" data-i18n-alt="avatar_alt" width="220" height="220">
@@ -41,5 +20,29 @@ description_zh: "FishV6A 的个人主页：项目与简历。"
 <section class="section">
   <h2 class="section-title" data-i18n="bio_title">About Me</h2>
   <p class="bio-text" data-zh="{{ p.bio_zh | default: p.bio | escape }}">{{ p.bio }}</p>
+</section>
+{%- endif %}
+
+{%- if p.socials %}
+<section class="section">
+  <h2 class="section-title" data-i18n="contact_title">Contact</h2>
+  <ul class="contact-list">
+    {%- for item in p.socials %}
+    {%- if item.copy -%}
+      {%- assign contact_value = item.copy -%}
+    {%- elsif item.url contains 'mailto:' -%}
+      {%- assign contact_value = item.url | remove_first: 'mailto:' -%}
+    {%- else -%}
+      {%- assign contact_value = item.url -%}
+    {%- endif %}
+    <li class="contact-item">
+      <button type="button" class="contact-toggle" aria-expanded="false" aria-controls="contact-panel-{{ forloop.index }}" data-zh="{{ item.label_zh | default: item.label | escape }}">{{ item.label }}</button>
+      <div class="contact-panel" id="contact-panel-{{ forloop.index }}" hidden>
+        <span class="contact-value">{{ contact_value | escape }}</span>
+        <button type="button" class="contact-copy" data-copy-value="{{ contact_value | escape }}" data-label="{{ item.label | escape }}" data-label-zh="{{ item.label_zh | default: item.label | escape }}" data-i18n="copy_button" data-i18n-aria="contact_copy_aria">Copy</button>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
 </section>
 {%- endif %}

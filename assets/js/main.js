@@ -280,6 +280,48 @@
     });
   });
 
+  /* ---------- 联系方式：点击展开信息 + 手动复制 ---------- */
+  var contactToggles = document.querySelectorAll(".contact-toggle");
+  Array.prototype.forEach.call(contactToggles, function (btn) {
+    btn.addEventListener("click", function () {
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!panel) return;
+      var expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      panel.hidden = expanded;
+    });
+  });
+
+  var contactCopyButtons = document.querySelectorAll(".contact-copy");
+  Array.prototype.forEach.call(contactCopyButtons, function (btn) {
+    btn.addEventListener("click", function () {
+      var value = btn.getAttribute("data-copy-value") || "";
+      var d = dict(currentLang);
+      var label = currentLang === "zh"
+        ? (btn.getAttribute("data-label-zh") || btn.getAttribute("data-label") || "")
+        : (btn.getAttribute("data-label") || "");
+      copyText(value).then(
+        function () {
+          btn.textContent = d.copied || "Copied";
+          btn.classList.add("is-copied");
+          showToast(label
+            ? format(d.toast_copied_label || "{label}: {value}", { label: label, value: value })
+            : format(d.toast_copied || "Copied: {value}", { value: value }));
+          setTimeout(function () {
+            btn.textContent = dict(currentLang).copy_button || "Copy";
+            btn.classList.remove("is-copied");
+          }, 1600);
+        },
+        function () {
+          btn.textContent = d.copy_failed || "Copy failed";
+          setTimeout(function () {
+            btn.textContent = dict(currentLang).copy_button || "Copy";
+          }, 1600);
+        }
+      );
+    });
+  });
+
   /* 初始化语言 */
   applyLanguage(currentLang, false);
 })();
