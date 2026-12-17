@@ -322,7 +322,7 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ---------- 区块 ---------- */
 .section { margin-top: 48px; }
-.hero + .section { margin-top: 8px; }
+.hero + .section { margin-top: 16px; }
 
 .section-head {
   display: flex;
