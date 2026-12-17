@@ -1,10 +1,11 @@
 # ---------- 顶部导航 ----------
-- name: 首页
+# name 为英文（默认显示），name_zh 为中文显示文字
+- name: Home
+  name_zh: 首页
   url: /
-- name: 博客
-  url: /blog/
-  prefix: /blog/
-- name: 项目
+- name: Projects
+  name_zh: 项目
   url: /projects/
-- name: 简历
+- name: Resume
+  name_zh: 简历
   url: /resume/

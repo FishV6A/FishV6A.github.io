@@ -1,18 +1,16 @@
 ---
 layout: default
 title: ""
-description: "FishV6A 的个人主页：博客、项目与简历。"
+description: "FishV6A's personal homepage: projects and resume."
+description_zh: "FishV6A 的个人主页：项目与简历。"
 ---
 {%- assign p = site.data.profile -%}
 {%- assign featured_projects = site.data.projects | where: "featured", true -%}
-{%- assign recent_posts = site.posts | slice: 0, 3 -%}
 
 <section class="hero">
   <div class="hero-text">
     <h1 class="hero-title">{{ p.name | default: site.title }}</h1>
     <p class="hero-handle">@{{ p.handle | default: site.title }}</p>
-    <p class="hero-tagline">{{ p.tagline }}</p>
-    <p class="hero-bio">{{ p.bio_short }}</p>
     <div class="hero-actions">
       {%- for item in p.socials %}
       {%- if item.copy -%}
@@ -23,29 +21,29 @@ description: "FishV6A 的个人主页：博客、项目与简历。"
       {%- assign copy_value = nil -%}
       {%- endif %}
       {%- if copy_value %}
-      <button type="button" class="btn social-copy" data-copy="{{ copy_value | escape }}" data-label="{{ item.label | escape }}" title="点击复制：{{ copy_value | escape }}">{{ item.label }}</button>
+      <button type="button" class="btn social-copy" data-copy="{{ copy_value | escape }}" data-label="{{ item.label | escape }}" data-label-zh="{{ item.label_zh | default: item.label | escape }}" data-zh="{{ item.label_zh | default: item.label | escape }}" title="{{ site.data.i18n.en.copy_hint | replace: '{value}', copy_value | escape }}">{{ item.label }}</button>
       {%- else %}
       {%- if item.url contains '://' -%}
       {%- assign href = item.url -%}
       {%- else -%}
       {%- assign href = item.url | relative_url -%}
       {%- endif %}
-      <a class="btn{% if item.primary %} btn--primary{% endif %}" href="{{ href }}"{% if item.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}</a>
+      <a class="btn{% if item.primary %} btn--primary{% endif %}" href="{{ href }}"{% if item.url contains '://' %} target="_blank" rel="noopener"{% endif %} data-zh="{{ item.label_zh | default: item.label | escape }}">{{ item.label }}</a>
       {%- endif %}
       {%- endfor %}
-      <a class="btn" href="{{ '/resume/' | relative_url }}">查看简历</a>
+      <a class="btn" href="{{ '/resume/' | relative_url }}" data-i18n="view_resume">View Resume</a>
     </div>
   </div>
   <div class="hero-avatar">
-    <img src="{{ p.avatar | default: '/assets/images/avatar.svg' | relative_url }}" alt="{{ p.name }} 的头像" width="220" height="220">
+    <img src="{{ p.avatar | default: '/assets/images/avatar.svg' | relative_url }}" alt="{{ p.name }} avatar" data-i18n-alt="avatar_alt" width="220" height="220">
   </div>
 </section>
 
 {%- if featured_projects.size > 0 %}
 <section class="section">
   <div class="section-head">
-    <h2 class="section-title">精选项目</h2>
-    <a class="section-more" href="{{ '/projects/' | relative_url }}">全部项目 →</a>
+    <h2 class="section-title" data-i18n="featured_projects">Featured Projects</h2>
+    <a class="section-more" href="{{ '/projects/' | relative_url }}" data-i18n="all_projects">All projects →</a>
   </div>
   <div class="project-grid">
     {%- for project in featured_projects limit: 4 %}
@@ -55,22 +53,9 @@ description: "FishV6A 的个人主页：博客、项目与简历。"
 </section>
 {%- endif %}
 
-{%- if recent_posts.size > 0 %}
 <section class="section">
   <div class="section-head">
-    <h2 class="section-title">最新文章</h2>
-    <a class="section-more" href="{{ '/blog/' | relative_url }}">全部文章 →</a>
+    <h2 class="section-title" data-i18n="about_title">About this site</h2>
   </div>
-  {% include post-list.html posts=recent_posts %}
-</section>
-{%- endif %}
-
-<section class="section">
-  <div class="section-head">
-    <h2 class="section-title">关于这个站点</h2>
-  </div>
-  <p class="section-text">
-    {{ site.title }} 是一个用 Jekyll 构建的纯静态站点，源码托管在 GitHub，通过 GitHub Pages 发布。
-    内容维护方式：文章放在 <code>_posts/</code>，个人信息在 <code>_data/profile.yml</code>，项目在 <code>_data/projects.yml</code>，简历在 <code>_data/resume.yml</code>。
-  </p>
+  <p class="section-text" data-i18n="about_text">{{ site.title }} is a pure static site built with Jekyll, hosted on GitHub and published through GitHub Pages. Content is maintained in _data/profile.yml, _data/projects.yml and _data/resume.yml.</p>
 </section>

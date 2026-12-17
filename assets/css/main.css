@@ -1,6 +1,6 @@
 /* =========================================================
    FishV6A · 站点样式
-   结构：变量 / 基础 / 布局 / 头部 / Hero / 卡片 / 文章 / 项目 / 简历 / 页脚 / 响应式
+   结构：变量 / 基础 / 布局 / 头部 / Hero / 卡片 / 项目 / 简历 / 页脚 / 响应式
    ========================================================= */
 
 /* ---------- 主题变量（取色自 GitHub Primer 亮色主题） ---------- */
@@ -180,6 +180,7 @@ ul, ol { margin: 0; padding: 0; }
   gap: 8px;
 }
 
+.lang-toggle,
 .theme-toggle,
 .nav-toggle {
   display: inline-grid;
@@ -194,10 +195,21 @@ ul, ol { margin: 0; padding: 0; }
   cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
+.lang-toggle:hover,
 .theme-toggle:hover,
 .nav-toggle:hover {
   color: var(--text);
   border-color: var(--text-faint);
+}
+
+.lang-toggle {
+  width: auto;
+  min-width: 38px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .theme-toggle svg {
@@ -259,18 +271,6 @@ ul, ol { margin: 0; padding: 0; }
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.85rem;
-}
-
-.hero-tagline {
-  margin-top: 14px;
-  color: var(--text-muted);
-  font-size: 1.08rem;
-}
-
-.hero-bio {
-  margin-top: 12px;
-  color: var(--text-muted);
-  max-width: 560px;
 }
 
 .hero-actions {
@@ -364,7 +364,6 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ---------- 页面标题 ---------- */
 .page-header { margin-bottom: 32px; }
-
 .page-title {
   font-size: clamp(1.8rem, 4vw, 2.3rem);
   font-weight: 800;
@@ -388,62 +387,6 @@ ul, ol { margin: 0; padding: 0; }
   font-size: 0.88em;
 }
 
-/* ---------- 文章列表 ---------- */
-.post-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.post-card {
-  padding: 20px 22px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-elevated);
-  box-shadow: var(--shadow);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-}
-.post-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
-  border-color: var(--text-faint);
-}
-
-.post-card-meta {
-  display: flex;
-  gap: 8px;
-  color: var(--text-faint);
-  font-size: 0.84rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.post-card-title {
-  margin-top: 6px;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-.post-card-title a { color: var(--text); }
-.post-card-title a:hover { color: var(--accent); text-decoration: none; }
-
-.post-card-summary {
-  margin-top: 8px;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-.post-card .tag-row { margin-top: 12px; }
-
-.blog-year + .blog-year { margin-top: 40px; }
-
-.blog-year-title {
-  margin-bottom: 14px;
-  color: var(--text-faint);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
 /* ---------- 标签 ---------- */
 .tag-row {
   display: flex;
@@ -461,43 +404,6 @@ ul, ol { margin: 0; padding: 0; }
   font-weight: 500;
   line-height: 1.6;
 }
-a.tag:hover {
-  background: var(--accent-soft);
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.tag-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 36px;
-}
-
-.tag-cloud-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-elevated);
-  color: var(--text);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-.tag-cloud-item:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.tag-count {
-  color: var(--text-faint);
-  font-size: 0.8rem;
-}
-
-.tag-section + .tag-section { margin-top: 40px; }
 
 /* ---------- 项目 ---------- */
 .project-grid {
@@ -560,43 +466,8 @@ a.tag:hover {
   font-weight: 600;
 }
 
-/* ---------- 文章页 ---------- */
-.post,
+/* ---------- 页面 ---------- */
 .page { max-width: 760px; margin: 0 auto; }
-
-.post-header,
-.page-header { margin-bottom: 32px; }
-
-.post-title {
-  font-size: clamp(1.7rem, 4vw, 2.2rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.post-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  color: var(--text-faint);
-  font-size: 0.88rem;
-}
-
-.post-description {
-  margin-top: 14px;
-  padding-left: 14px;
-  border-left: 3px solid var(--accent);
-  color: var(--text-muted);
-}
-
-.post-footer {
-  margin-top: 48px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
-
-.back-link { font-weight: 600; }
 
 /* ---------- 正文排版 (prose) ---------- */
 .prose { overflow-wrap: break-word; }
@@ -866,7 +737,6 @@ a.tag:hover {
 }
 
 .footer-copy { font-weight: 600; color: var(--text); }
-.footer-note { color: var(--text-faint); font-size: 0.84rem; margin-top: 2px; }
 
 .footer-links {
   display: flex;
@@ -954,7 +824,6 @@ a.tag:hover {
     padding-top: 8px;
   }
   .hero-actions { justify-content: center; }
-  .hero-bio { margin-left: auto; margin-right: auto; }
   .hero-avatar img { width: 150px; height: 150px; }
 
   .project-grid { grid-template-columns: 1fr; }

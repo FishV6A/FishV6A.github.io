@@ -1,15 +1,16 @@
 {%- comment -%}
   顶部导航：读取 _data/navigation.yml。
   当前页高亮规则：url 完全匹配，或页面路径包含 nav.contains。
+  文案默认英文，data-zh 提供中文，由 assets/js/main.js 切换。
 {%- endcomment -%}
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 首页">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home" data-i18n-aria="brand_home">
       <span class="brand-mark" aria-hidden="true">{{ site.title | slice: 0, 1 }}</span>
       <span class="brand-name">{{ site.title }}</span>
     </a>
 
-    <nav class="site-nav" id="site-nav" aria-label="主导航">
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-i18n-aria="nav_aria">
       {%- assign current_path = page.url | default: '/' -%}
       {%- for nav in site.data.navigation %}
         {%- assign is_active = false -%}
@@ -20,16 +21,17 @@
         {%- elsif current_path == nav.url -%}
           {%- assign is_active = true -%}
         {%- endif -%}
-        <a class="nav-link{% if is_active %} is-active{% endif %}" href="{{ nav.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ nav.name }}</a>
+        <a class="nav-link{% if is_active %} is-active{% endif %}" href="{{ nav.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %} data-zh="{{ nav.name_zh | default: nav.name | escape }}">{{ nav.name }}</a>
       {%- endfor %}
     </nav>
 
     <div class="header-actions">
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深色 / 浅色主题" title="切换主题">
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to Chinese" title="Switch language" data-i18n-title="lang_title">中文</button>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark / light theme" title="Toggle theme" data-i18n-aria="theme_toggle_aria" data-i18n-title="theme_toggle_title">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
       </button>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-nav">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
     </div>

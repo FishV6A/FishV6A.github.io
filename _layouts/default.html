@@ -1,28 +1,32 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'zh-CN' }}">
+{%- assign p = site.data.profile -%}
+<html lang="{{ site.lang | default: 'en' }}" data-site-title="{{ site.title }}" data-site-name="{{ p.name | default: site.title }}">
 <head>
-  {%- assign meta_desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape -%}
+  {%- assign meta_desc = page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape -%}
+  {%- assign meta_desc_zh = page.description_zh | default: site.description_zh | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape -%}
   {%- assign canonical = page.url | replace: 'index.html', '' | absolute_url -%}
-  {%- assign og_image = page.image | default: site.data.profile.avatar | default: '/assets/images/avatar.svg' | absolute_url -%}
+  {%- assign og_image = page.image | default: p.avatar | default: '/assets/images/avatar.svg' | absolute_url -%}
   {%- if page.title and page.title != "" -%}
     {%- assign full_title = page.title | append: " · " | append: site.title -%}
+    {%- assign page_title_zh = page.title_zh | default: page.title -%}
+    {%- assign full_title_zh = page_title_zh | append: " · " | append: site.title -%}
   {%- else -%}
     {%- assign full_title = "HomePage-FishV6A" -%}
+    {%- assign full_title_zh = full_title -%}
   {%- endif -%}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ meta_desc }}">
+  <meta name="description" content="{{ meta_desc }}" data-zh="{{ meta_desc_zh }}">
   <meta name="author" content="{{ site.author.name | default: site.title | escape }}">
   <meta name="robots" content="{{ page.robots | default: 'index, follow' }}">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 
-  <title>{{ full_title }}</title>
+  <title data-zh="{{ full_title_zh | escape }}">{{ full_title }}</title>
   <link rel="canonical" href="{{ canonical }}">
   <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
-  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
 
-  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="{{ full_title }}">
   <meta property="og:description" content="{{ meta_desc }}">
   <meta property="og:url" content="{{ canonical }}">
@@ -45,12 +49,13 @@
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
   {% include header.html %}
   <main id="main" class="site-main">
     {{ content }}
   </main>
   {% include footer.html %}
+  <script>window.__I18N__ = {{ site.data.i18n | jsonify }};</script>
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
 </body>
 </html>

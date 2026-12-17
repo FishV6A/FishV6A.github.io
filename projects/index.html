@@ -1,12 +1,14 @@
 ---
 layout: default
-title: 项目
-description: "FishV6A 做过和正在做的项目。"
+title: Projects
+title_zh: 项目
+description: "Projects FishV6A has built and is working on."
+description_zh: "FishV6A 做过和正在做的项目。"
 permalink: /projects/
 ---
 <header class="page-header">
-  <h1 class="page-title">项目</h1>
-  <p class="page-description">记录做过和正在做的项目，数据维护在 <code>_data/projects.yml</code>。</p>
+  <h1 class="page-title" data-zh="项目">Projects</h1>
+  <p class="page-description" data-zh="Projects built and in progress. Data lives in _data/projects.yml.">Projects built and in progress. Data lives in _data/projects.yml.</p>
 </header>
 
 {%- if site.data.projects.size > 0 %}
@@ -16,5 +18,5 @@ permalink: /projects/
   {%- endfor %}
 </div>
 {%- else %}
-<p class="empty-note">还没有项目，在 <code>_data/projects.yml</code> 里添加吧。</p>
+<p class="empty-note" data-i18n="projects_empty">No projects yet. Add some in _data/projects.yml.</p>
 {%- endif %}

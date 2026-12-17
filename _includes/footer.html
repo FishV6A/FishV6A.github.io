@@ -2,9 +2,6 @@
   <div class="container footer-inner">
     <div class="footer-info">
       <p class="footer-copy">© {{ site.time | date: '%Y' }} {{ site.data.profile.name | default: site.title }}</p>
-      {%- if site.data.profile.footer_note %}
-      <p class="footer-note">{{ site.data.profile.footer_note }}</p>
-      {%- endif %}
     </div>
     <div class="footer-links">
       {%- for item in site.data.profile.socials %}
@@ -16,14 +13,14 @@
       {%- assign copy_value = nil -%}
       {%- endif %}
       {%- if copy_value %}
-      <button type="button" class="footer-copy-btn" data-copy="{{ copy_value | escape }}" data-label="{{ item.label | escape }}" title="点击复制：{{ copy_value | escape }}">{{ item.label }}</button>
+      <button type="button" class="footer-copy-btn" data-copy="{{ copy_value | escape }}" data-label="{{ item.label | escape }}" data-label-zh="{{ item.label_zh | default: item.label | escape }}" data-zh="{{ item.label_zh | default: item.label | escape }}" title="{{ site.data.i18n.en.copy_hint | replace: '{value}', copy_value | escape }}">{{ item.label }}</button>
       {%- else %}
       {%- if item.url contains '://' -%}
       {%- assign href = item.url -%}
       {%- else -%}
       {%- assign href = item.url | relative_url -%}
       {%- endif %}
-      <a href="{{ href }}"{% if item.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}</a>
+      <a href="{{ href }}"{% if item.url contains '://' %} target="_blank" rel="noopener"{% endif %} data-zh="{{ item.label_zh | default: item.label | escape }}">{{ item.label }}</a>
       {%- endif %}
       {%- endfor %}
     </div>

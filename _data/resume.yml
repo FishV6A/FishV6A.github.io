@@ -1,47 +1,72 @@
 # ============================================================
 # 简历数据 —— 在 /resume/ 页面渲染为时间线与技能标签
 # 以下均为示例内容，请替换为你的真实经历
+# 主字段为英文（默认显示），带 _zh 后缀的字段为中文（切换语言时显示）
 # ============================================================
 
 education:
-  - org: "你的大学"
-    role: "本科 · 你的专业"
+  - org: "Your University"
+    org_zh: "你的大学"
+    role: "Bachelor's · Your Major"
+    role_zh: "本科 · 你的专业"
     period: "2022.09 – 2026.06"
-    location: "城市"
+    location: "City"
+    location_zh: "城市"
     details:
+      - "Core courses: Data Structures, Operating Systems, Computer Networks, Database Systems..."
+      - "Focus area: your study direction or graduation thesis topic."
+    details_zh:
       - "主修课程：数据结构、操作系统、计算机网络、数据库系统……"
       - "相关方向：请填写你的学习方向或毕业设计课题"
 
 experience:
-  - org: "示例公司 / 实验室"
-    role: "实习 / 科研助理"
+  - org: "Example Company / Lab"
+    org_zh: "示例公司 / 实验室"
+    role: "Intern / Research Assistant"
+    role_zh: "实习 / 科研助理"
     period: "2025.06 – 2025.09"
-    location: "城市"
+    location: "City"
+    location_zh: "城市"
     details:
+      - "What you were responsible for and the tech you used."
+      - "What measurable results you achieved."
+    details_zh:
       - "负责了什么事情，用了什么技术"
       - "取得了什么可量化的结果"
 
-  - org: "校园项目 / 社团"
-    role: "成员 / 负责人"
+  - org: "Campus Project / Club"
+    org_zh: "校园项目 / 社团"
+    role: "Member / Lead"
+    role_zh: "成员 / 负责人"
     period: "2024.09 – 2025.06"
-    location: "学校"
+    location: "University"
+    location_zh: "学校"
     details:
+      - "What you organized or took part in, and what you learned."
+    details_zh:
       - "组织或参与了什么，收获是什么"
 
 awards:
-  - title: "示例奖项（请替换）"
+  - title: "Example Award (replace me)"
+    title_zh: "示例奖项（请替换）"
     meta: "2025"
-    description: "在这里补充奖项的简短说明。"
+    description: "Add a short description of the award here."
+    description_zh: "在这里补充奖项的简短说明。"
 
-  - title: "示例荣誉（请替换）"
+  - title: "Example Honor (replace me)"
+    title_zh: "示例荣誉（请替换）"
     meta: "2024"
-    description: "在这里补充荣誉的简短说明。"
+    description: "Add a short description of the honor here."
+    description_zh: "在这里补充荣誉的简短说明。"
 
-# 技能分组：group 为分组名，items 为标签列表
+# 技能分组：group 为分组名，group_zh 中文分组名，items 为标签列表
 skills:
-  - group: "语言"
+  - group: "Languages"
+    group_zh: "语言"
     items: [Python, C/C++, JavaScript, SQL, HTML/CSS]
-  - group: "工具与框架"
+  - group: "Tools & Frameworks"
+    group_zh: "工具与框架"
     items: [Git, Linux, Docker, PyTorch, Node.js]
-  - group: "其他"
+  - group: "Other"
+    group_zh: "其他"
     items: [Markdown, Jekyll, LaTeX]
