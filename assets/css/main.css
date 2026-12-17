@@ -920,6 +920,7 @@ ul, ol { margin: 0; padding: 0; }
   .site-main { padding: 28px 18px 44px; }
 
   .nav-toggle { display: inline-grid; }
+  .header-actions { margin-left: auto; }
 
   .site-nav {
     position: absolute;
@@ -946,7 +947,7 @@ ul, ol { margin: 0; padding: 0; }
   }
   .hero-text { justify-content: center; }
   .hero-avatar img { width: 92px; height: 92px; }
-  .hero + .section { margin-top: 12px; }
+  .hero + .section { margin-top: 48px; }
 
   .project-grid { grid-template-columns: 1fr; }
 
