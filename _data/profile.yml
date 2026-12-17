@@ -15,23 +15,32 @@ bio_zh: "你好，我是 V6A（FishV6A），一名计算机技术专业的硕士
 
 # 社交/联系方式：显示在首页「联系方式」区块与页脚
 # label 显示文字，label_zh 中文显示文字（可选）
+# icon 为首页显示的图标名（对应 _includes/icon.html：github / gitee / wechat / mail / address / gmail / 163mail / qqmail）
 # url 跳转地址（首页点击只展开显示，不自动跳转）；没有网址的条目（如微信）用 copy: "要复制的文本"
 # items 用于分组（如 Mail 下的多个邮箱）
 # 首页展开后可手动复制；页脚中的条目标签点击会直接复制
 socials:
   - label: "GitHub"
+    icon: "github"
     url: "https://github.com/FishV6A"
   - label: "Gitee"
+    icon: "gitee"
     url: "https://gitee.com/FishV6A"
   - label: "WeChat"
+    icon: "wechat"
     copy: "FishV6A" # 微信号
   - label: "Mail"
+    icon: "mail"
     items:
       - label: "Gmail"
+        icon: "gmail"
         url: "mailto:v6a.enzi@gmail.com"
       - label: "163Mail"
+        icon: "163mail"
         url: "mailto:fishv6a@163.com"
       - label: "QQMail"
+        icon: "qqmail"
         url: "mailto:2625988935@qq.com"
   - label: "Address"
+    icon: "address"
     copy: "中南大学信息楼518" # 地址

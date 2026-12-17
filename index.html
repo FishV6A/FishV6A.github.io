@@ -29,7 +29,10 @@ description_zh: "FishV6A 的个人主页：项目与简历。"
   <ul class="contact-list">
     {%- for item in p.socials %}
     <li class="contact-item">
-      <button type="button" class="contact-toggle" aria-expanded="false" aria-controls="contact-panel-{{ forloop.index }}" data-zh="{{ item.label_zh | default: item.label | escape }}">{{ item.label }}</button>
+      <button type="button" class="contact-toggle" aria-expanded="false" aria-controls="contact-panel-{{ forloop.index }}">
+        {%- include icon.html name=item.icon %}
+        <span class="contact-toggle-text" data-zh="{{ item.label_zh | default: item.label | escape }}">{{ item.label }}</span>
+      </button>
       <div class="contact-panel" id="contact-panel-{{ forloop.index }}" hidden>
         {%- if item.items %}
         {%- for sub in item.items %}
@@ -41,7 +44,10 @@ description_zh: "FishV6A 的个人主页：项目与简历。"
           {%- assign sub_value = sub.url -%}
         {%- endif %}
         <div class="contact-row">
-          <span class="contact-label">{{ sub.label }}</span>
+          <span class="contact-label">
+            {%- include icon.html name=sub.icon %}
+            <span data-zh="{{ sub.label_zh | default: sub.label | escape }}">{{ sub.label }}</span>
+          </span>
           <span class="contact-value">{{ sub_value | escape }}</span>
           <button type="button" class="contact-copy" data-copy-value="{{ sub_value | escape }}" data-label="{{ sub.label | escape }}" data-label-zh="{{ sub.label_zh | default: sub.label | escape }}" data-i18n="copy_button" data-i18n-aria="contact_copy_aria">Copy</button>
         </div>
