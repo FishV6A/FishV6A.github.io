@@ -350,18 +350,6 @@ ul, ol { margin: 0; padding: 0; }
   white-space: nowrap;
 }
 
-.section-text {
-  color: var(--text-muted);
-}
-
-.section-text code {
-  font-family: var(--font-mono);
-  font-size: 0.86em;
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: var(--code-bg);
-}
-
 /* ---------- 页面标题 ---------- */
 .page-header { margin-bottom: 32px; }
 .page-title {
@@ -850,6 +838,6 @@ ul, ol { margin: 0; padding: 0; }
 }
 
 @media print {
-  .site-header, .site-footer, .theme-toggle, .hero-actions, .post-footer { display: none !important; }
+  .site-header, .site-footer, .theme-toggle, .hero-actions { display: none !important; }
   body { background: #fff; color: #000; }
 }

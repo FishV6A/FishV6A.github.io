@@ -31,7 +31,6 @@ description_zh: "FishV6A 的个人主页：项目与简历。"
       <a class="btn{% if item.primary %} btn--primary{% endif %}" href="{{ href }}"{% if item.url contains '://' %} target="_blank" rel="noopener"{% endif %} data-zh="{{ item.label_zh | default: item.label | escape }}">{{ item.label }}</a>
       {%- endif %}
       {%- endfor %}
-      <a class="btn" href="{{ '/resume/' | relative_url }}" data-i18n="view_resume">View Resume</a>
     </div>
   </div>
   <div class="hero-avatar">
@@ -52,10 +51,3 @@ description_zh: "FishV6A 的个人主页：项目与简历。"
   </div>
 </section>
 {%- endif %}
-
-<section class="section">
-  <div class="section-head">
-    <h2 class="section-title" data-i18n="about_title">About this site</h2>
-  </div>
-  <p class="section-text" data-i18n="about_text">{{ site.title }} is a pure static site built with Jekyll, hosted on GitHub and published through GitHub Pages. Content is maintained in _data/profile.yml, _data/projects.yml and _data/resume.yml.</p>
-</section>
