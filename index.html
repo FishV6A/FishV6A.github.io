@@ -21,7 +21,7 @@ description_zh: "FishV6A 的个人主页：项目与简历。"
       {%- assign copy_value = nil -%}
       {%- endif %}
       {%- if copy_value %}
-      <button type="button" class="btn social-copy" data-copy="{{ copy_value | escape }}" data-label="{{ item.label | escape }}" data-label-zh="{{ item.label_zh | default: item.label | escape }}" data-zh="{{ item.label_zh | default: item.label | escape }}" title="{{ site.data.i18n.en.copy_hint | replace: '{value}', copy_value | escape }}">{{ item.label }}</button>
+      <button type="button" class="btn social-copy" data-copy="{{ copy_value | escape }}" data-label="{{ item.label | escape }}" data-label-zh="{{ item.label_zh | default: item.label | escape }}" data-zh="{{ item.label_zh | default: item.label | escape }}">{{ item.label }}</button>
       {%- else %}
       {%- if item.url contains '://' -%}
       {%- assign href = item.url -%}
