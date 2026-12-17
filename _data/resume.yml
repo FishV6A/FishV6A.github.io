@@ -5,19 +5,21 @@
 # ============================================================
 
 education:
-  - org: "Your University"
-    org_zh: "你的大学"
-    role: "Bachelor's · Your Major"
-    role_zh: "本科 · 你的专业"
+  - org: "Central South University"
+    org_zh: "中南大学"
+    role: "Master's · School of Computer Science and Engineering"
+    role_zh: "硕士 · 计算机学院"
+    period: "2026.09 – Present"
+    location: "Changsha"
+    location_zh: "长沙"
+
+  - org: "Central South University"
+    org_zh: "中南大学"
+    role: "Bachelor of Engineering"
+    role_zh: "工学学士"
     period: "2022.09 – 2026.06"
-    location: "City"
-    location_zh: "城市"
-    details:
-      - "Core courses: Data Structures, Operating Systems, Computer Networks, Database Systems..."
-      - "Focus area: your study direction or graduation thesis topic."
-    details_zh:
-      - "主修课程：数据结构、操作系统、计算机网络、数据库系统……"
-      - "相关方向：请填写你的学习方向或毕业设计课题"
+    location: "Changsha"
+    location_zh: "长沙"
 
 experience:
   - org: "Example Company / Lab"
