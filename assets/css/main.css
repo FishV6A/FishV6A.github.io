@@ -268,8 +268,8 @@ ul, ol { margin: 0; padding: 0; }
 
 .hero-avatar img {
   display: block;
-  width: 200px;
-  height: 200px;
+  width: 160px;
+  height: 160px;
   border-radius: 25%;
   object-fit: cover;
   border: 4px solid var(--bg-elevated);
@@ -315,7 +315,7 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ---------- 区块 ---------- */
 .section { margin-top: 48px; }
-.hero + .section { margin-top: 24px; }
+.hero + .section { margin-top: 12px; }
 
 .section-head {
   display: flex;
@@ -927,10 +927,11 @@ ul, ol { margin: 0; padding: 0; }
   .hero {
     flex-direction: column-reverse;
     text-align: center;
-    gap: 24px;
-    padding-top: 8px;
+    gap: 20px;
+    padding-top: 4px;
   }
-  .hero-avatar img { width: 150px; height: 150px; }
+  .hero-avatar img { width: 112px; height: 112px; }
+  .hero + .section { margin-top: 16px; }
 
   .project-grid { grid-template-columns: 1fr; }
 
