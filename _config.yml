@@ -9,7 +9,7 @@ timezone: "Asia/Shanghai"
 
 author:
   name: "FishV6A"
-  email: "hello@example.com" # 换成你的公开邮箱
+  email: "fishv6a@163.com"
 
 # ---- 构建配置 ----
 markdown: kramdown
