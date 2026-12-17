@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-info">
-      <p class="footer-copy">© {{ site.time | date: '%Y' }} {{ site.data.profile.name | default: site.title }}</p>
+      <p class="footer-copy">© {{ site.time | date: '%Y' }} {{ site.data.profile.name | default: site.title }} · <span data-zh="保留所有权利">All rights reserved</span></p>
     </div>
     <div class="footer-links">
       {%- for item in site.data.profile.socials %}
