@@ -16,7 +16,6 @@
   --accent-hover: #0550ae;    /* accent.emphasis */
   --accent-emphasis: #0969da; /* accent.emphasis（按钮底色） */
   --accent-emphasis-hover: #0860ca;
-  --brand-gradient-end: #8250df; /* done.fg */
   --accent-soft: rgba(9, 105, 218, 0.10); /* accent.subtle */
   --code-bg: #f6f8fa;         /* canvas.subtle */
   --shadow: 0 1px 2px rgba(31, 35, 40, 0.04), 0 4px 16px rgba(31, 35, 40, 0.06);
@@ -42,7 +41,6 @@
   --accent-hover: #79c0ff;    /* accent.fg hover */
   --accent-emphasis: #1f6feb; /* accent.emphasis（按钮底色） */
   --accent-emphasis-hover: #388bfd;
-  --brand-gradient-end: #8957e5; /* done.emphasis */
   --accent-soft: rgba(56, 139, 253, 0.15); /* accent.subtle */
   --code-bg: #161b22;         /* canvas.subtle */
   --shadow: 0 1px 2px rgba(1, 4, 9, 0.3), 0 4px 16px rgba(1, 4, 9, 0.35);
@@ -138,15 +136,10 @@ ul, ol { margin: 0; padding: 0; }
 .brand:hover { color: var(--text); text-decoration: none; }
 
 .brand-mark {
-  display: inline-grid;
-  place-items: center;
+  display: block;
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: linear-gradient(135deg, var(--accent-emphasis), var(--brand-gradient-end));
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 800;
 }
 
 .site-nav {
@@ -683,7 +676,7 @@ ul, ol { margin: 0; padding: 0; }
 
 .skill-group {
   display: grid;
-  grid-template-columns: 130px minmax(0, 1fr);
+  grid-template-columns: 180px minmax(0, 1fr);
   gap: 16px;
   align-items: baseline;
 }
@@ -691,6 +684,7 @@ ul, ol { margin: 0; padding: 0; }
 .skill-group-title {
   font-size: 0.95rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 /* ---------- 404 ---------- */

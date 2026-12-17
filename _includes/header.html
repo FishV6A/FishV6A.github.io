@@ -6,8 +6,8 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home" data-i18n-aria="brand_home">
-      <span class="brand-mark" aria-hidden="true">{{ site.title | slice: 0, 1 }}</span>
-      <span class="brand-name">{{ site.title }}</span>
+      <img class="brand-mark" src="{{ '/assets/images/favicon.svg' | relative_url }}" alt="" width="32" height="32" aria-hidden="true">
+      <span class="brand-name">{{ site.data.profile.name | default: site.title }}</span>
     </a>
 
     <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-i18n-aria="nav_aria">
