@@ -1,7 +1,7 @@
 # ============================================================
 # 项目列表 —— 首页展示 featured: true 的项目，/projects/ 展示全部
 # 字段：name 名称、summary 简介、tags 技术标签、repo 仓库地址、
-#       demo 在线演示（可留空）、year 年份、featured 是否首页精选
+#       year 年份、featured 是否首页精选
 # 带 _zh 后缀的字段为中文内容（如 name_zh、summary_zh、tags_zh），切换中文时显示
 # ============================================================
 
@@ -11,7 +11,6 @@
   summary_zh: "你现在看到的这个站点：基于 Jekyll 的纯静态个人主页，包含项目展示与简历，支持深浅主题切换。"
   tags: [Jekyll, Liquid, CSS, GitHub Pages]
   repo: "https://github.com/FishV6A/FishV6A.github.io"
-  demo: "https://fishv6a.github.io"
   year: "2026"
   featured: true
 
@@ -20,17 +19,5 @@
   summary_zh: "本科毕业设计项目：使用深度学习方法预测动力响应。"
   tags: [Python, Deep Learning]
   repo: "https://github.com/FishV6A/BachelorGraduateDesign"
-  demo: ""
   year: "2026"
-  featured: true
-
-- name: "Example Project (replace me)"
-  name_zh: "示例项目（请替换）"
-  summary: "This is a placeholder card. Copy an entry in _data/projects.yml and replace it with your real project."
-  summary_zh: "这是一个占位项目卡片。在 _data/projects.yml 中复制一条记录，改成你真实的项目即可。"
-  tags: [Example, Placeholder]
-  tags_zh: [示例, 占位]
-  repo: ""
-  demo: ""
-  year: "2025"
   featured: true

@@ -10,16 +10,12 @@ education:
     role: "Master's · School of Computer Science and Engineering"
     role_zh: "硕士 · 计算机学院"
     period: "2026.09 – Present"
-    location: "Changsha"
-    location_zh: "长沙"
 
   - org: "Central South University"
     org_zh: "中南大学"
     role: "Bachelor of Engineering"
     role_zh: "工学学士"
     period: "2022.09 – 2026.06"
-    location: "Changsha"
-    location_zh: "长沙"
 
 awards:
   - title: "Outstanding Student of Central South University (University Level)"

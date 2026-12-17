@@ -9,10 +9,9 @@
   {%- if project.tags and project.tags.size > 0 %}
   <div class="tag-row">{% for tag in project.tags %}{%- assign tag_zh = tag -%}{%- if project.tags_zh -%}{%- assign tag_zh = project.tags_zh[forloop.index0] | default: tag -%}{%- endif -%}<span class="tag" data-zh="{{ tag_zh | escape }}">{{ tag }}</span>{% endfor %}</div>
   {%- endif %}
-  {%- if project.repo or project.demo %}
+  {%- if project.repo %}
   <div class="project-links">
-    {%- if project.repo %}<a href="{{ project.repo }}" target="_blank" rel="noopener" data-i18n="repo_link">Repository</a>{%- endif %}
-    {%- if project.demo %}<a href="{{ project.demo }}" target="_blank" rel="noopener" data-i18n="demo_link">Live Demo</a>{%- endif %}
+    <a href="{{ project.repo }}" target="_blank" rel="noopener" data-i18n="repo_link">Repository</a>
   </div>
   {%- endif %}
 </article>
