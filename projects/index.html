@@ -1,0 +1,20 @@
+---
+layout: default
+title: 项目
+description: "FishV6A 做过和正在做的项目。"
+permalink: /projects/
+---
+<header class="page-header">
+  <h1 class="page-title">项目</h1>
+  <p class="page-description">记录做过和正在做的项目，数据维护在 <code>_data/projects.yml</code>。</p>
+</header>
+
+{%- if site.data.projects.size > 0 %}
+<div class="project-grid">
+  {%- for project in site.data.projects %}
+    {% include project-card.html project=project %}
+  {%- endfor %}
+</div>
+{%- else %}
+<p class="empty-note">还没有项目，在 <code>_data/projects.yml</code> 里添加吧。</p>
+{%- endif %}

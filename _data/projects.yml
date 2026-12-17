@@ -1,0 +1,29 @@
+# ============================================================
+# 项目列表 —— 首页展示 featured: true 的项目，/projects/ 展示全部
+# 字段：name 名称、summary 简介、tags 技术标签、repo 仓库地址、
+#       demo 在线演示（可留空）、year 年份、featured 是否首页精选
+# ============================================================
+
+- name: "Personal Homepage"
+  summary: "你现在看到的这个站点：基于 Jekyll 的纯静态个人主页，包含博客、项目展示与简历，支持深浅主题切换。"
+  tags: [Jekyll, Liquid, CSS, GitHub Pages]
+  repo: "https://github.com/FishV6A/FishV6A.github.io"
+  demo: "https://fishv6a.github.io"
+  year: "2026"
+  featured: true
+
+- name: "BachelorGraduateDesign"
+  summary: "本科毕业设计项目。可在这里补充一两句话说明它解决了什么问题、用了什么技术。"
+  tags: [Python]
+  repo: "https://github.com/FishV6A/BachelorGraduateDesign"
+  demo: ""
+  year: "2026"
+  featured: true
+
+- name: "示例项目（请替换）"
+  summary: "这是一个占位项目卡片。在 _data/projects.yml 中复制一条记录，改成你真实的项目即可。"
+  tags: [示例, 占位]
+  repo: ""
+  demo: ""
+  year: "2025"
+  featured: true

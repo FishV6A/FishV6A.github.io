@@ -1,0 +1,10 @@
+# ---------- 顶部导航 ----------
+- name: 首页
+  url: /
+- name: 博客
+  url: /blog/
+  prefix: /blog/
+- name: 项目
+  url: /projects/
+- name: 简历
+  url: /resume/

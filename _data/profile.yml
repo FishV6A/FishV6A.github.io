@@ -1,0 +1,33 @@
+# ============================================================
+# 个人资料 —— 只改这个文件就能更新首页与页脚的个人信息
+# ============================================================
+
+name: "V6A"
+handle: "FishV6A"
+eyebrow: "你好，我是"
+tagline: "开发者 / 学习者 / 持续构建中"
+location: "China"
+
+# 首页 Hero 下方的简介（支持简单 HTML）
+bio_short: >-
+  欢迎来到我的个人主页。这里记录我的学习笔记、项目实践与成长轨迹。
+  喜欢把复杂的问题拆开，再一点点把它们做出来。
+
+# 头像：换成自己的图片（例如 /assets/images/avatar.jpg）后修改这里
+avatar: "/assets/images/avatar.svg"
+
+# 对外联系方式
+email: "fishv6a@163.com"
+
+# 社交按钮：label 显示文字，url 跳转地址，primary 为 true 时使用主按钮样式
+socials:
+  - label: "GitHub"
+    url: "https://github.com/FishV6A"
+    primary: true
+  - label: "Email"
+    url: "mailto:hello@example.com"
+  - label: "RSS"
+    url: "/feed.xml"
+
+# 页脚
+footer_note: "用 Jekyll 构建，托管于 GitHub Pages。"

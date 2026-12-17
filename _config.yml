@@ -1,0 +1,50 @@
+# ---- 站点基础信息 ----
+title: "FishV6A"
+tagline: "记录 · 构建 · 分享"
+description: "FishV6A 的个人主页：博客、项目与简历。"
+url: "https://fishv6a.github.io"
+baseurl: ""
+lang: "zh-CN"
+timezone: "Asia/Shanghai"
+
+author:
+  name: "FishV6A"
+  email: "hello@example.com" # 换成你的公开邮箱
+
+# ---- 构建配置 ----
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+# 文章链接格式：/blog/2026/12/文章文件名/
+permalink: /blog/:year/:month/:title/
+
+# GitHub Pages 原生支持的插件（无需 Actions）
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - node_modules
+  - vendor
+  - ._tools
+  - .npm-cache
+  - .venv
+  - .pip-cache
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"

@@ -1,0 +1,17 @@
+{%- comment -%} 项目卡片：传入 project（来自 _data/projects.yml 的一条记录） {%- endcomment -%}
+<article class="project-card">
+  <div class="project-head">
+    <h3 class="project-name">{{ include.project.name }}</h3>
+    {%- if include.project.year %}<span class="project-year">{{ include.project.year }}</span>{%- endif %}
+  </div>
+  <p class="project-summary">{{ include.project.summary }}</p>
+  {%- if include.project.tags and include.project.tags.size > 0 %}
+  <div class="tag-row">{% for tag in include.project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+  {%- endif %}
+  {%- if include.project.repo or include.project.demo %}
+  <div class="project-links">
+    {%- if include.project.repo %}<a href="{{ include.project.repo }}" target="_blank" rel="noopener">代码仓库</a>{%- endif %}
+    {%- if include.project.demo %}<a href="{{ include.project.demo }}" target="_blank" rel="noopener">在线演示</a>{%- endif %}
+  </div>
+  {%- endif %}
+</article>

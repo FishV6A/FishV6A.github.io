@@ -1,0 +1,47 @@
+# ============================================================
+# 简历数据 —— 在 /resume/ 页面渲染为时间线与技能标签
+# 以下均为示例内容，请替换为你的真实经历
+# ============================================================
+
+education:
+  - org: "你的大学"
+    role: "本科 · 你的专业"
+    period: "2022.09 – 2026.06"
+    location: "城市"
+    details:
+      - "主修课程：数据结构、操作系统、计算机网络、数据库系统……"
+      - "相关方向：请填写你的学习方向或毕业设计课题"
+
+experience:
+  - org: "示例公司 / 实验室"
+    role: "实习 / 科研助理"
+    period: "2025.06 – 2025.09"
+    location: "城市"
+    details:
+      - "负责了什么事情，用了什么技术"
+      - "取得了什么可量化的结果"
+
+  - org: "校园项目 / 社团"
+    role: "成员 / 负责人"
+    period: "2024.09 – 2025.06"
+    location: "学校"
+    details:
+      - "组织或参与了什么，收获是什么"
+
+awards:
+  - title: "示例奖项（请替换）"
+    meta: "2025"
+    description: "在这里补充奖项的简短说明。"
+
+  - title: "示例荣誉（请替换）"
+    meta: "2024"
+    description: "在这里补充荣誉的简短说明。"
+
+# 技能分组：group 为分组名，items 为标签列表
+skills:
+  - group: "语言"
+    items: [Python, C/C++, JavaScript, SQL, HTML/CSS]
+  - group: "工具与框架"
+    items: [Git, Linux, Docker, PyTorch, Node.js]
+  - group: "其他"
+    items: [Markdown, Jekyll, LaTeX]
